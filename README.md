@@ -87,7 +87,7 @@ The scripts expect everything in `C:\TrapPort`, the Android SDK in `C:\Android\S
    menu pictures with `tools\portraits.py` and `tools\hat_pictures.py`
 4. Needed: Visual Studio 2022 build tools, LLVM, CMake, Ninja, Python 3, JDK 17, Android SDK 36 with NDK 30.0.16248370
 5. `tools\phone_build.ps1 -NoInstall` builds the APK (Gradle fetches the Android build tools from Google)
-6. For the PC version: the Vulkan headers (from `swap/third_party_src/vulkan`) and a `vulkan-1.lib` in `C:\TrapPort\vulkan`, then `tools\build_pc.ps1` and `tools\run_pc.ps1`
+6. For the PC version: `tools\build_pc.ps1`, then `tools\run_pc.ps1`. No Vulkan SDK is needed
 
 Optional: `tools\profile_build.ps1` and `tools\profile_run.ps1` play some levels on the PC and make a profile that lets the compiler
 optimize the phone version. On the first start the app guides through its setup.
