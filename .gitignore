@@ -1,0 +1,24 @@
+# made from the game, or the game itself: never published
+/game/
+/gen/
+/build/
+/run/
+/save/
+/savetest/
+*.rpx
+*.apk
+*.aab
+*.so
+*.key
+*.keystore
+*.sav
+*.log
+/swap/android/app/local-res/
+/swap/android/app/libs/
+/swap/android/app/libs-test/
+/swap/android/build/
+/swap/android/app/build/
+.gradle/
+local.properties
+__pycache__/
+/vulkan/

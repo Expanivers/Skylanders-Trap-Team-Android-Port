@@ -1,0 +1,8 @@
+# Pictures of the menu in several languages: lang_shots.ps1 "fr:1,it:2,..." (language:page)
+param([string]$Shots, [string]$Out = 'C:\TrapPort\run\lang.png')
+Get-ChildItem env:WWHD_* | % { Remove-Item "env:$($_.Name)" }; $ps=@(); $l=$Shots -split ','
+foreach($x in $l){ $c,$pg=$x -split ':'; $d="C:\TrapPort\run\lang_$c"; $s="C:\TrapPort\savetest\lang_$c"; New-Item -ItemType Directory -Force $d,"$s\st" | Out-Null; Remove-Item "$d\frame*.png" -ErrorAction SilentlyContinue
+$env:WWHD_SETTINGS="$d\s.ini"; $env:WWHD_STATE_DIR="$s\st"; $env:WWHD_AUDIO_VOLUME='0'; $env:WWHD_DUMP_PRESENT='1'; $env:WWHD_TOUCH_PAD='1'; $env:WWHD_MENU_LANGUAGE=$c; $env:WWHD_TEST_OVERLAY='open:graphics@560'; $env:WWHD_TEST_PAGE=$pg; $env:WWHD_DUMP_FRAMES='620'; $env:WWHD_EXIT_AT_FRAME='630'
+$p=Start-Process C:\TrapPort\build\win\wwhd.exe -ArgumentList "--game C:\TrapPort\game --save $s" -WorkingDirectory $d -PassThru -RedirectStandardError "$d\err.txt" -RedirectStandardOutput "$d\out.txt"; $null=$p.Handle; $ps+=$p }
+$e=(Get-Date).AddSeconds(100); foreach($p in $ps){ if(-not $p.WaitForExit([int][Math]::Max(1,($e-(Get-Date)).TotalMilliseconds))){$p.Kill();'stopped'} }
+Add-Type -AssemblyName System.Drawing; $b=New-Object Drawing.Bitmap 1920,([int][Math]::Ceiling($l.Count/2)*540); $g=[Drawing.Graphics]::FromImage($b); $g.InterpolationMode='HighQualityBicubic'; $k=0; foreach($x in $l){ $c=($x -split ':')[0]; $f="C:\TrapPort\run\lang_$c\frame_620_present.png"; if(Test-Path $f){$im=[Drawing.Image]::FromFile($f); $g.DrawImage($im,($k%2)*960,[int][Math]::Floor($k/2)*540,956,537); $im.Dispose()}else{"no picture $c"}; $k++ }; $b.Save($Out); $g.Dispose(); $b.Dispose()
